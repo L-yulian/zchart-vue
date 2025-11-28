@@ -4,7 +4,7 @@
       <div style="display: flex; align-items: center; justify-content: center">
         <dv-scroll-board
           :config="config"
-          style="width: 1200px; height: 350px"
+          style="width: calc(100%-20px); height: 350px"
         />
       </div>
     </dv-border-box1>
@@ -33,7 +33,7 @@ const config = ref({
 
 <style  scoped>
 .box1 {
-  width: 1290px;
+  width: 100%;
   height: 400px;
 }
 </style>

@@ -3,11 +3,11 @@
     
     <dv-border-box1>
         <button @click="makeData">生成 10 W 条数据</button>
-  <p v-if="loading">Worker 正在计算……</p>
-  <p v-else-if="dataList.length">
-    已获得 {{ dataList.length }} 条数据，首条：
-    <pre>{{ dataList[0] }}</pre>
-  </p>
+        <p v-if="loading">Worker 正在计算……</p>
+        <p v-if="dataList.length > 0" style="color: aliceblue;">
+            已获得 {{ dataList.length }} 条数据，首条：
+            <pre>{{ dataList[0] }}</pre>
+        </p>
       <div ref="chartRef" style="width: 100%; height: 100%"></div>
     </dv-border-box1>
   </div>
@@ -21,7 +21,7 @@ const loading = ref(false);
 const dataList = ref([]);
 // ① 实例化 ESM Worker（Vite 会自动处理路径）
 const worker = new Worker(
-  new URL("../workers/mockData.worker.js", import.meta.url),
+    new URL("../../utils/worker.js", import.meta.url),
   {
     type: "module",
   }
@@ -29,7 +29,11 @@ const worker = new Worker(
 
 // ② 监听 Worker 回传
 worker.onmessage = ({ data }) => {
+    console.log(data);
+    
   dataList.value = data.list;
+  console.log(dataList.value.length);
+  
   loading.value = false;
 };
 
@@ -87,7 +91,7 @@ const { chartRef } = useEcharts(options);
 
 <style  scoped>
 .box1 {
-  width: 640px;
+  width: 100%;
   height: 560px;
 }
 </style>

@@ -35,5 +35,12 @@ export default defineConfig({
       ext: '.br' // 生成的文件名后缀
     }),
     visualizer({open: true})
-  ]
+  ],
+  css: {
+    preprocessorOptions: {
+      scss: {
+        additionalData: `$injectedColor: orange;`,
+      },
+    }
+  }
 })

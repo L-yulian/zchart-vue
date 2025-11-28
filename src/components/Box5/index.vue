@@ -107,7 +107,7 @@ const { chartRef } = useEcharts(options);
 
 <style  scoped>
 .box1 {
-  width: 630px;
+  width: 100%;
   height: 400px;
 }
 </style>
